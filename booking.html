@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking | Shine Studio</title>
+  <meta name="description" content="Hourly booking requests for Shine Studio. View available and unavailable slots, then send your request by email." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="booking">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/shine-logo.png" alt="Shine Studio logo">
+        <div class="brand-text">
+          <strong>SHINE STUDIO</strong>
+          <span>Music Production Studio</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="booking.html" data-page="booking">Booking</a>
+        <a href="case-studies.html" data-page="cases">Case Studies</a>
+        <a href="index.html#contact" data-page="contact">Contact</a>
+        <a class="hotline-link" data-hotline-link href="tel:+94766997303">Hotline: +94 766 997 303</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <section style="padding-top:48px;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Booking Page</h2>
+          <p>Choose an available hourly slot and send a booking request to shine.studiolk@gmail.com. The final confirmation is handled by the studio.</p>
+        </div>
+        <div class="note">
+          Availability is controlled by the studio team from the protected <strong>developer.html</strong> page. The booking calendar shows the next <strong>2 months</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:18px;">
+      <div class="container booking-layout" data-booking-root>
+        <div class="panel calendar">
+          <div class="calendar-top">
+            <div>
+              <h3 id="selected-date">Select a date</h3>
+              <div class="lead" style="margin:8px 0 0;">Hourly time slots: one click per available hour.</div>
+            </div>
+            <div class="field" style="margin:0; min-width:240px;">
+              <label for="booking-date">Choose date</label>
+              <input type="date" id="booking-date" />
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="dot available"></span> Available</div>
+            <div class="legend-item"><span class="dot booked"></span> Booked</div>
+            <div class="legend-item"><span class="dot closed"></span> Not available</div>
+          </div>
+
+          <div id="slot-grid" class="time-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="panel side-note">
+          <h3>Request Details</h3>
+          <p class="lead" style="margin:8px 0 16px;">Fill in your details, then send the request by Email or WhatsApp.</p>
+
+          <div class="field">
+            <label for="selected-slot">Selected time</label>
+            <input id="selected-slot" type="text" value="No slot selected yet" readonly />
+          </div>
+          <div class="field">
+            <label for="guest-name">Your name</label>
+            <input id="guest-name" type="text" placeholder="Enter your name" />
+          </div>
+          <div class="field">
+            <label for="guest-phone">Contact number</label>
+            <input id="guest-phone" type="tel" placeholder="Enter your contact number" />
+          </div>
+          <div class="field">
+            <label for="guest-note">Message</label>
+            <textarea id="guest-note" placeholder="Optional notes"></textarea>
+          </div>
+
+          <div class="actions" style="margin-top:6px;">
+            <button id="send-request" class="btn btn-primary" type="button">Request by Email</button>
+            <button id="send-whatsapp" class="btn btn-whatsapp" type="button">Request by WhatsApp</button>
+            <button id="clear-selection" class="btn btn-dark" type="button">Reset</button>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature">
+              <small>Booking options</small>
+              <strong>Email or WhatsApp</strong>
+            </div>
+            <div class="feature">
+              <small>Included in request</small>
+              <strong>Name, contact number, date, and time period</strong>
+            </div>
+            <div class="feature">
+              <small>Important</small>
+              <strong>Only available hours can be selected on the page.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>How it works</h2>
+          <p>Simple hour-by-hour request flow for clients.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Step 1</span><h3>Check slots</h3><p>Open the booking page and choose your preferred date to see all available and unavailable hours.</p></div>
+          <div class="card"><span class="tag">Step 2</span><h3>Select time</h3><p>Click one available hour. The selected time period is prepared for your booking request.</p></div>
+          <div class="card"><span class="tag">Step 3</span><h3>Send request</h3><p>Submit your name and contact number, then send the request by email or WhatsApp.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+    
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Shine Studio</strong> — Music Production Studio</div>
+      <div>Contact: shine.studiolk@gmail.com | Hotline: <a data-hotline-number href="tel:+94766997303">+94 766 997 303</a></div>
+      <div>© <span id="current-year"></span> Shine Studio</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

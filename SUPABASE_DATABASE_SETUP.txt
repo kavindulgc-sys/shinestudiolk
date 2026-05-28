@@ -1,0 +1,81 @@
+SHINE STUDIO - SUPABASE DATABASE SETUP
+
+This website version saves developer-page data in Supabase through Netlify Functions.
+
+WHAT THIS FIXES
+- Availability slot changes show for every visitor.
+- 60-day booking period reset shows for every visitor.
+- WhatsApp booking number changes show for every visitor.
+- Case study content/images show for every visitor.
+- Home page slideshow images show for every visitor.
+
+IMPORTANT
+Do not put your Supabase service role key inside script.js, HTML, or any browser file.
+This version keeps the secret key inside Netlify Environment Variables only.
+
+STEP 1 - CREATE SUPABASE PROJECT
+1. Go to https://supabase.com/
+2. Create a new project.
+3. Wait until the project is ready.
+
+STEP 2 - CREATE DATABASE TABLE
+1. Open your Supabase project.
+2. Go to SQL Editor.
+3. Open the file named SUPABASE_DATABASE_SETUP.sql from this ZIP.
+4. Copy the SQL.
+5. Paste it into Supabase SQL Editor.
+6. Click Run.
+
+STEP 3 - GET SUPABASE KEYS
+In Supabase:
+1. Go to Project Settings.
+2. Go to API.
+3. Copy your Project URL.
+4. Copy your service_role key.
+
+You need:
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+
+STEP 4 - ADD ENVIRONMENT VARIABLES IN NETLIFY
+In Netlify:
+1. Open your site.
+2. Go to Site configuration.
+3. Go to Environment variables.
+4. Add these variables:
+
+ADMIN_PASSWORD = shine2026
+SUPABASE_URL = your Supabase Project URL
+SUPABASE_SERVICE_ROLE_KEY = your Supabase service_role key
+
+STEP 5 - DEPLOY TO NETLIFY
+Best method:
+- Upload this project to GitHub.
+- Connect the GitHub repo to Netlify.
+- Netlify will install dependencies from package.json and deploy the functions.
+
+Alternative:
+- Use Netlify CLI.
+
+Do not only drag and drop separate HTML files, because Netlify Functions and package dependencies must also be deployed.
+
+STEP 6 - TEST
+1. Open your website.
+2. Open developer.html.
+3. Login using your ADMIN_PASSWORD.
+4. Change one availability slot.
+5. Click Save Availability.
+6. Open the website in another browser/device.
+7. The updated slot should be visible.
+
+NOTES ABOUT IMAGES
+Case study and slideshow images uploaded from the developer page are saved as base64 data inside the database.
+Use compressed images, preferably under 500 KB each, to keep the site fast.
+
+FILES ADDED/UPDATED
+- package.json
+- netlify/functions/get-site-data.mjs
+- netlify/functions/save-site-data.mjs
+- netlify/functions/site-data-utils.mjs
+- SUPABASE_DATABASE_SETUP.sql
+- SUPABASE_DATABASE_SETUP.txt

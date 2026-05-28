@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Page | Shine Studio</title>
+  <meta name="description" content="Password protected Shine Studio website editor." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="developer">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/shine-logo.png" alt="Shine Studio logo">
+        <div class="brand-text">
+          <strong>SHINE STUDIO</strong>
+          <span>Website Editor</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="booking.html" data-page="booking">Booking</a>
+        <a href="case-studies.html" data-page="cases">Case Studies</a>
+        <a href="index.html#contact" data-page="contact">Contact</a>
+        <a class="hotline-link" data-hotline-link href="tel:+94766997303">Hotline: +94 766 997 303</a>
+      </nav>
+    </div>
+  </header>
+
+  <main data-admin-root>
+    <section style="padding-top:48px;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Developer Page</h2>
+          <p>Use this password protected page to edit two-month booking availability and case study content.</p>
+        </div>
+
+        <div id="admin-login-panel" class="panel admin-panel">
+          <h3>Login Required</h3>
+          <p class="lead">Enter the developer password to open the editor.</p>
+          <div class="field" style="max-width:420px;">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <div class="actions">
+            <button id="admin-login-btn" type="button" class="btn btn-primary">Login</button>
+            <a class="btn btn-dark" href="booking.html">Back to Booking</a>
+          </div>
+          <p id="admin-login-error" class="admin-error"></p>
+        </div>
+
+        <div id="admin-editor-panel" hidden>
+          <div class="note" style="margin-bottom:18px;">
+            Password: <strong>shine2026</strong>. This is a simple front-end password for this static website. For a fully secure online admin system, use a hosting backend/database.
+          </div>
+
+          <div class="grid-2">
+            <div class="panel admin-panel">
+              <div class="admin-panel-head">
+                <div>
+                  <h3>Availability Slots</h3>
+                  <p class="lead">Edit hourly slots for the next 2 months. Choose a date, update statuses, then save.</p>
+                </div>
+                <button id="admin-logout-btn" type="button" class="btn btn-dark">Logout</button>
+              </div>
+
+              <div class="field" style="max-width:320px;">
+                <label for="admin-date">Select date</label>
+                <input type="date" id="admin-date" />
+              </div>
+              <h3 id="admin-date-title" style="margin-top:8px;">Select a date</h3>
+              <div id="admin-slot-grid" class="admin-slot-grid"></div>
+
+              <div class="actions" style="margin-top:18px;">
+                <button id="save-availability" class="btn btn-primary" type="button">Save Availability</button>
+                <button id="open-all-slots" class="btn btn-dark" type="button">Open All</button>
+                <button id="close-all-slots" class="btn btn-dark" type="button">Close All</button>
+                <button id="reset-default-slots" class="btn btn-dark" type="button">Reset Day</button>
+              </div>
+            </div>
+
+            <div class="stack-panels">
+              <div class="panel admin-panel">
+                <h3>Reset 60-Day Period</h3>
+                <p class="lead">Choose the new first day for booking availability. The website will rebuild the next 60 days from this date.</p>
+                <div class="field" style="max-width:320px;">
+                  <label for="period-start-date">New starting date</label>
+                  <input type="date" id="period-start-date" />
+                </div>
+                <div class="feature-list">
+                  <div class="feature">
+                    <small>Current active period</small>
+                    <strong id="period-summary">Loading...</strong>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button id="reset-period" class="btn btn-primary" type="button">Reset & Start New 60 Days</button>
+                </div>
+              </div>
+
+
+              <div class="panel admin-panel">
+                <h3>WhatsApp Booking Number</h3>
+                <p class="lead">Change only the WhatsApp number used for booking requests. The hotline number stays fixed.</p>
+                <div class="field" style="max-width:360px;">
+                  <label for="whatsapp-number">WhatsApp number</label>
+                  <input type="tel" id="whatsapp-number" placeholder="+94 766 997 303" />
+                </div>
+                <div class="actions">
+                  <button id="save-whatsapp-number" class="btn btn-primary" type="button">Save WhatsApp Number</button>
+                </div>
+              </div>
+
+              <div class="panel admin-panel">
+                <h3>Save / Backup</h3>
+                <p class="lead">Export your website data as a backup. You can import it later on the same page.</p>
+                <div class="actions">
+                  <button id="export-data" class="btn btn-primary" type="button">Export Data</button>
+                  <label class="btn btn-dark" for="import-data">Import Data</label>
+                  <input id="import-data" type="file" accept="application/json" hidden />
+                </div>
+                <div class="feature-list">
+                  <div class="feature">
+                    <small>Booking period</small>
+                    <strong>Selected start date + 60 days</strong>
+                  </div>
+                  <div class="feature">
+                    <small>Slot statuses</small>
+                    <strong>Available, Booked, Not available</strong>
+                  </div>
+                  <div class="feature">
+                    <small>Page address</small>
+                    <strong>developer.html</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section style="padding-top:42px; padding-bottom:0;">
+            <div class="panel admin-panel" style="margin-bottom:24px;">
+              <div class="admin-panel-head">
+                <div>
+                  <h3>Homepage Slideshow Images</h3>
+                  <p class="lead">Change the 3 slideshow images used on the home page. You can upload new images or use image paths.</p>
+                </div>
+              </div>
+
+              <div id="admin-slideshow-list" class="admin-case-list"></div>
+
+              <div class="actions" style="margin-top:18px;">
+                <button id="save-slideshow" class="btn btn-primary" type="button">Save Slideshow Images</button>
+                <button id="reset-slideshow" class="btn btn-dark" type="button">Reset Slideshow</button>
+              </div>
+            </div>
+
+            <div class="panel admin-panel">
+              <div class="admin-panel-head">
+                <div>
+                  <h3>Case Study Content</h3>
+                  <p class="lead">Add or edit the case studies shown on the Case Studies page. You can also upload images for each case study.</p>
+                </div>
+                <button id="add-case" type="button" class="btn btn-dark">Add Case Study</button>
+              </div>
+
+              <div id="admin-case-list" class="admin-case-list"></div>
+
+              <div class="actions" style="margin-top:18px;">
+                <button id="save-cases" class="btn btn-primary" type="button">Save Case Studies</button>
+                <button id="reset-cases" class="btn btn-dark" type="button">Reset Cases</button>
+              </div>
+            </div>
+          </section>
+
+          <p id="admin-status" class="admin-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Shine Studio</strong> — Music Production Studio</div>
+      <div>Contact: shine.studiolk@gmail.com | Hotline: <a data-hotline-number href="tel:+94766997303">+94 766 997 303</a></div>
+      <div>© <span id="current-year"></span> Shine Studio</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

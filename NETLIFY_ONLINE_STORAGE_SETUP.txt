@@ -1,0 +1,1 @@
+This version uses Supabase database storage. Please read SUPABASE_DATABASE_SETUP.txt instead.
